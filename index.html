@@ -45,9 +45,10 @@ nav .links a{text-decoration:none;color:var(--grey);white-space:nowrap}
 nav .links a:hover{color:var(--ink)}
 nav .btn{padding:12px 22px;font-size:14px;white-space:nowrap}
 nav .links a.ext{color:var(--ink);font-weight:600}
-@media(max-width:1180px){nav .links{gap:20px}}
-@media(max-width:1000px){nav .links a:not(.ext){display:none}nav .links{gap:16px;font-size:13px}}
-@media(max-width:560px){nav .links{gap:12px;font-size:12px}}
+nav .logo{flex-shrink:0}
+@media(max-width:1340px){nav .links a:not(.ext){display:none}}
+@media(max-width:860px){nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}nav .links{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:6px 18px;font-size:13px}}
+@media(max-width:420px){nav .logo img{height:38px}nav .links{gap:6px 14px;font-size:12.5px}}
 
 /* hero */
 .hero{padding:70px 0 100px;position:relative;overflow:hidden}
@@ -346,7 +347,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
 
 <nav id="nav"><div class="wrap">
  <a class="logo" href="#top"><img src="assets/logo-black.png" alt="The Ikaria Method"></a>
- <div class="links"><a href="#quiz">Take the quiz</a><a href="#how">How it works</a><a href="#pricing">Membership</a><a href="#coaches">Coaches</a><a href="#faq">FAQ</a><a class="ext" href="https://academy.ikariamethod.com">Ikaria Academy</a><a class="ext" href="https://www.ikarialongevity.net" target="_blank" rel="noopener">Longevity</a></div>
+ <div class="links"><a href="#quiz">Take the quiz</a><a href="#how">How it works</a><a href="#pricing">Membership</a><a href="#coaches">Coaches</a><a href="#faq">FAQ</a><a class="ext" href="https://academy.ikariamethod.com">Ikaria Academy</a><a class="ext" href="https://www.ikarialongevity.net" target="_blank" rel="noopener">Longevity</a><a class="ext" href="https://www.altroapp.com/ikaria" target="_blank" rel="noopener">Peptides, Hormones, and Labs</a></div>
  <a class="btn btn-teal" href="https://docs.google.com/forms/d/e/1FAIpQLSe1sn8xOR38fgH6sOSrqTQMSphRn0ha3F10_8V-ZQ7F0iPXSg/viewform" target="_blank" rel="noopener">Start your intake</a>
 </div></nav>
 
