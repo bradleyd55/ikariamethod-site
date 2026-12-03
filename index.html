@@ -600,7 +600,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
   <div><h4>Contact</h4>
    <a href="mailto:support@ikariamethod.com">support@ikariamethod.com</a>
    <a href="https://calendly.com/brad-braddavidson/ikaria-qualification-call" target="_blank" rel="noopener">Book a call</a>
-   <a href="https://docs.google.com/forms/d/e/1FAIpQLSe1sn8xOR38fgH6sOSrqTQMSphRn0ha3F10_8V-ZQ7F0iPXSg/viewform" target="_blank" rel="noopener">Start your intake</a>
+   <a href="/intake/" target="_blank" rel="noopener">Start your intake</a>
   </div>
  </div>
  <div class="disc">The Ikaria Method is a coaching and education program offered by SJB Training, LLC d/b/a The Ikaria Method. It is not medical care and nothing on this site is medical advice. Any medical services, including prescriptions, are provided by independent licensed clinicians. Individual results vary. © 2026 The Ikaria Method. <span style="display:block;margin-top:10px"><a href="privacy/" style="color:inherit;display:inline;margin-right:18px">Privacy Policy</a><a href="terms/" style="color:inherit;display:inline">Terms and Conditions</a></span></div>
@@ -621,7 +621,7 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.pane')];
 tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('on'));panes.forEach(x=>x.classList.remove('on'));t.classList.add('on');panes[+t.dataset.p].classList.add('on')}));
 // quiz
-const INTAKE="https://docs.google.com/forms/d/e/1FAIpQLSe1sn8xOR38fgH6sOSrqTQMSphRn0ha3F10_8V-ZQ7F0iPXSg/viewform",CAL="https://calendly.com/brad-braddavidson/ikaria-qualification-call";
+const INTAKE="/intake/",CAL="https://calendly.com/brad-braddavidson/ikaria-qualification-call";
 const Q=[
  {q:"When do you feel most drained?",o:[["Mid-afternoon, every day","energy"],["The day after I train","recovery"],["When I wake up","sleep"],["All the time, it's just lower","drive"]]},
  {q:"How do you wake up most mornings?",o:[["Rested and ready","energy"],["Groggy, even after 7 or 8 hours","sleep"],["Sore and stiff","recovery"],["Wired at night, tired in the morning","stress"]]},
