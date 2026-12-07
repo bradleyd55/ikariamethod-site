@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free 7-Day Meal Starter | The Ikaria Method</title>
+<meta name="description" content="Get your daily protein target, 7 days of simple meals, a grocery list and the weekly tracker Ikaria Method members use. Free.">
+<meta property="og:title" content="Free 7-Day Meal Starter | The Ikaria Method">
+<meta property="og:description" content="Your protein target, a week of simple meals, a grocery list and a weekly tracker. Free from Brad Davidson.">
+<meta property="og:image" content="https://ikariamethod.com/assets/meal-starter-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D9488;--teal-d:#0A7A70;--mint:#E8F9F7;--cream:#FAF8F5;--sand:#F1ECE4;--ink:#1A1F1E;--grey:#5E6664;--line:#E4DED4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Sora,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:600;line-height:1.02;margin:0}
+em{font-style:italic;color:var(--teal);font-weight:500}
+b{font-weight:500}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.kicker{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:16px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav img{height:44px;width:auto;display:block}
+nav a.home{font-size:14px;color:var(--grey);text-decoration:none}
+.hero{padding:40px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+h1{font-size:clamp(44px,6vw,76px);margin-bottom:22px}
+.lede{font-size:19px;color:var(--grey);margin:0 0 26px;max-width:560px}
+.gets{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:10px}
+.gets li{display:flex;gap:12px;font-size:16px}
+.gets li:before{content:"\2713";flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;display:grid;place-items:center;margin-top:3px}
+.card{background:#fff;border:1px solid #cdeee9;border-radius:26px;padding:30px;box-shadow:0 40px 80px -50px rgba(13,148,136,.55)}
+.card h2{font-size:32px;margin-bottom:6px}
+.card p.sub{margin:0 0 18px;color:var(--grey);font-size:15px}
+label{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+input[type=text],input[type=email]{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--cream);margin-bottom:14px;color:var(--ink)}
+input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.hp{position:absolute;left:-9999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;border-radius:999px;font-family:Sora,sans-serif;font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,background .2s}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 10px 30px -10px rgba(13,148,136,.6);width:100%}
+.btn-teal:hover{background:var(--teal-d);transform:translateY(-2px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.fine{font-size:12.5px;color:var(--grey);margin:12px 0 0;text-align:center}
+.err{color:#B42318;font-size:14px;margin:0 0 10px;display:none}
+.preview{position:relative;height:540px}
+.preview img{position:absolute;width:62%;border-radius:10px;box-shadow:0 30px 60px -30px rgba(15,21,20,.45);border:1px solid var(--line);background:#fff}
+.preview .a{left:0;top:10px;transform:rotate(-4deg)}
+.preview .b{right:0;top:70px;transform:rotate(4deg)}
+.done{display:none;text-align:center}
+.done h2{font-size:36px}
+.done .btn{width:auto;margin:18px 0 6px}
+.founding{background:#0F1514;color:#fff;padding:90px 0}
+.founding .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.founding h2{font-size:clamp(36px,4.5vw,54px);color:#fff}
+.founding em{color:#7FE3D8}
+.founding p{color:#B9C4C2;max-width:560px}
+.price{font-family:Cormorant,serif;font-size:72px;font-weight:600;line-height:1}
+.price span{font-family:Sora;font-size:16px;font-weight:300;color:#B9C4C2}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{transform:translateY(-2px)}
+.twr{font-size:13px;color:#8A9593;margin-top:14px}
+.by{display:flex;gap:16px;align-items:center;margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--grey)}
+.by img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+footer{padding:34px 0;font-size:13px;color:var(--grey);text-align:center}
+footer a{color:var(--grey)}
+@media(max-width:900px){.hero .wrap,.founding .wrap{grid-template-columns:1fr;gap:34px}.preview{height:380px;order:-1}.hero{padding-top:10px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="/"><img src="/assets/logo-black.png" alt="The Ikaria Method"></a><a class="home" href="/">ikariamethod.com &rarr;</a></div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <div class="kicker">Free guide</div>
+  <h1>Eat for the body <em>you're building.</em></h1>
+  <p class="lede">The Ikaria Method 7-Day Meal Starter gives you the exact rules our members follow, plus a full week of simple meals so you can start Monday.</p>
+  <ul class="gets">
+   <li><span><b>Your daily protein target</b>, worked out from your goal weight in 10 seconds</span></li>
+   <li><span><b>7 days of meals</b>, with no carbs at breakfast and protein at every meal</span></li>
+   <li><span><b>A grocery list</b> for the whole week</span></li>
+   <li><span><b>The weekly tracker</b> our members use to stay on it</span></li>
+  </ul>
+
+  <div class="card" id="card">
+   <form id="optin" novalidate>
+    <h2>Send me the guide</h2>
+    <p class="sub">Free. Your download opens right away.</p>
+    <label for="fn">First name</label>
+    <input type="text" id="fn" name="first_name" autocomplete="given-name" required>
+    <label for="em">Email</label>
+    <input type="email" id="em" name="email" autocomplete="email" required>
+    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err"></p>
+    <button class="btn btn-teal" id="go" type="submit">Get the free Meal Starter <span>&rarr;</span></button>
+    <p class="fine">We'll email you the guide and occasional tips from Brad. Unsubscribe anytime. <a href="/privacy/">Privacy</a></p>
+   </form>
+   <div class="done" id="done">
+    <div class="kicker">You're in</div>
+    <h2>Here's your <em>Meal Starter.</em></h2>
+    <a class="btn btn-teal" href="/assets/Ikaria-Method-7-Day-Meal-Starter.pdf" target="_blank" rel="noopener" download>Download the PDF &darr;</a>
+    <p class="fine">Start with Step 1, your protein target. Then shop the grocery list and start Monday.</p>
+   </div>
+  </div>
+
+  <div class="by"><img src="/assets/coach-brad.jpg" alt="Brad Davidson"><span><b style="color:var(--ink)">Brad Davidson</b>, co-founder of The Ikaria Method. Strength and nutrition coach to NFL, MLB and PGA athletes, and author of <i>The Stark Naked 21-Day Metabolic Reset</i> (HarperOne).</span></div>
+ </div>
+ <div class="preview" aria-hidden="true">
+  <img class="a" src="/assets/meal-starter-cover.jpg" alt="">
+  <img class="b" src="/assets/meal-starter-week.jpg" alt="">
+ </div>
+</div></header>
+
+<section class="founding"><div class="wrap">
+ <div>
+  <div class="kicker" style="color:#7FE3D8">Want it built for you?</div>
+  <h2>Your own plan, <em>updated every month.</em></h2>
+  <p>The Ikaria Method Membership builds your nutrition plan around your intake: your calories, macros and meals. You also get the Ikaria training app, a monthly check-in that updates your plan, a live monthly Q&amp;A with Brad, and 15% off every Ikaria product.</p>
+ </div>
+ <div>
+  <div class="kicker" style="color:#7FE3D8;margin-bottom:6px">Founding 100</div>
+  <div class="price">$67 <span>/ month</span></div>
+  <p style="font-size:14px;margin:10px 0 20px">The first 100 members keep $67 a month for as long as they stay. Then the price goes to $87. Month-to-month.</p>
+  <a class="btn btn-light" href="/#pricing">See the Membership &rarr;</a>
+  <div class="twr">Offered by The Weight Room in Costa Mesa, CA.</div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">&copy; The Ikaria Method &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></div></footer>
+
+<script>
+// Leads go to GoHighLevel through an Inbound Webhook workflow (Automation > Workflows > trigger "Inbound Webhook").
+// Paste that workflow's webhook URL here. While it is empty, the guide is still delivered on screen.
+const GHL_WEBHOOK = "";
+const f = document.getElementById('optin'), err = document.getElementById('err'), go = document.getElementById('go');
+f.addEventListener('submit', async e => {
+  e.preventDefault(); err.style.display = 'none';
+  const first = f.first_name.value.trim(), email = f.email.value.trim();
+  if (!first) { err.textContent = 'Please add your first name.'; err.style.display = 'block'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please check your email address.'; err.style.display = 'block'; return; }
+  if (f.company.value) return; // bot trap
+  go.disabled = true; go.firstChild.textContent = 'Sending… ';
+  const q = new URLSearchParams(location.search);
+  const lead = { first_name: first, email, source: 'meal-starter', page: location.href,
+    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', ref: q.get('ref') || '' };
+  if (GHL_WEBHOOK) {
+    try { await fetch(GHL_WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }); } catch (_) {}
+  }
+  f.style.display = 'none'; document.getElementById('done').style.display = 'block';
+  document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
