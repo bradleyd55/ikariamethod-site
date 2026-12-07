@@ -145,7 +145,7 @@ f.addEventListener('submit', async e => {
   const lead = { first_name: first, email, source: 'meal-starter', page: location.href,
     utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', ref: q.get('ref') || '' };
   if (GHL_WEBHOOK) {
-    try { await fetch(GHL_WEBHOOK, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(lead) }); } catch (_) {}
+    try { await fetch(GHL_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); } catch (_) {}
   }
   f.style.display = 'none'; document.getElementById('done').style.display = 'block';
   document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'center' });
