@@ -143,7 +143,7 @@ f.addEventListener('submit', async e => {
   go.disabled = true; go.firstChild.textContent = 'Sending… ';
   const q = new URLSearchParams(location.search);
   const lead = { first_name: first, email, source: 'meal-starter', page: location.href,
-    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', ref: q.get('ref') || '' };
+    utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', ref: q.get('ref') || '', referred_by: (window.ikariaRef && window.ikariaRef()) ? window.ikariaRef().name : '' };
   if (GHL_WEBHOOK) {
     try { await fetch(GHL_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }); } catch (_) {}
   }
@@ -151,5 +151,6 @@ f.addEventListener('submit', async e => {
   document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 </script>
+<script src="/assets/ref.js"></script>
 </body>
 </html>
