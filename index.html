@@ -350,6 +350,18 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
 .shot img{width:100%;border-radius:14px;display:block;background:#fff}
 .phonewrap{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
 .plabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.pains{background:var(--cream)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:48px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.pain .q{font-family:Cormorant,serif;font-size:26px;line-height:1.2;font-style:italic;color:var(--ink)}
+.pain .fix{border-top:1px solid var(--line);padding-top:14px;font-size:16px;color:var(--grey)}
+.pain .fix b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:6px;font-weight:500}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+@media(max-width:820px){.journey{grid-template-columns:1fr}}
+.jstep{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.jstep .d{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:500}
+.jstep h3{font-size:20px;margin:10px 0 8px}
+.jstep p{font-size:15px;color:var(--grey);margin:0}
 </style>
 </head>
 <body>
@@ -363,8 +375,8 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
 <header class="hero" id="top"><div class="wrap">
  <div>
   <div class="kicker">Metabolic coaching for ages 35 to 60</div>
-  <h1>You're not lazy. You're not broken. <em>You're running on the wrong plan.</em></h1>
-  <p class="lede">Whether you're training five days a week or haven't started yet, we find what's holding your energy and body fat back, then fix it with a nutrition plan built for you, a training program in your pocket and a team in your corner.</p>
+  <h1>You've tried everything. <em>Nothing's working anymore.</em></h1>
+  <p class="lede">You're not lazy and you're not broken. You're running on a plan built for a body you had ten years ago. We find what's holding your energy and body fat back, then fix it with a nutrition plan built for you, a training program in your pocket and a team that updates your plan every month.</p>
   <div class="ctas">
    <a class="btn btn-teal" href="#quiz">Find your roadblock <span class="arr">→</span></a>
    <a class="btn btn-ghost" href="https://legitfit.com/p/membership/6b1194a587ba77356eb8999d" target="_blank" rel="noopener">Join for $67/month</a>
@@ -403,6 +415,22 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
  <span>Fewer levers, not more</span><span>Built from your intake</span><span>Macros built for you</span><span>$67 a month</span><span>Members save 15%</span><span>Refuse to fade</span>
  <span>Fewer levers, not more</span><span>Built from your intake</span><span>Macros built for you</span><span>$67 a month</span><span>Members save 15%</span><span>Refuse to fade</span>
 </div></div>
+
+<section class="pains" id="familiar"><div class="wrap" style="display:block">
+ <div class="reveal">
+  <div class="kicker">Sound familiar?</div>
+  <h2>What you're living with. <em>What we change.</em></h2>
+  <p class="lede" style="margin-top:22px">You've already put in the effort. What's missing is a plan built for you and someone adjusting it as you go.</p>
+ </div>
+ <div class="pgrid">
+  <div class="pain reveal"><div class="q">“I eat clean and train hard. The scale won't move.”</div><div class="fix"><b>What changes</b>Your calories and macros, set from your intake, plus training built for body composition at your age, not more cardio.</div></div>
+  <div class="pain reveal"><div class="q">“I'm tired by 2 in the afternoon, every day.”</div><div class="fix"><b>What changes</b>Meals built around protein and steady energy, with sleep and stress handled as part of the plan, not an afterthought.</div></div>
+  <div class="pain reveal"><div class="q">“I've done every diet. I start strong and then fall off.”</div><div class="fix"><b>What changes</b>No starving and no all-or-nothing. A one-minute daily tracker, a Sunday recap and a monthly check-in that adjusts your plan before you stall.</div></div>
+  <div class="pain reveal"><div class="q">“I don't know what to eat anymore.”</div><div class="fix"><b>What changes</b>Your example meals, a grocery list, recipes scaled to your numbers and a guide for eating out. You stop guessing.</div></div>
+  <div class="pain reveal"><div class="q">“I'm working out more and getting less from it.”</div><div class="fix"><b>What changes</b>The right dose for the body you have now: 3 days for women, 4 for men, gym or home, with a new phase every 4 weeks.</div></div>
+  <div class="pain reveal"><div class="q">“I'm buying supplements and have no idea if they work.”</div><div class="fix"><b>What changes</b>Three to five that earn their place, chosen for you. Not twenty.</div></div>
+ </div>
+</div></section>
 
 <section class="quiz" id="quiz"><div class="wrap">
  <div class="reveal">
@@ -511,6 +539,21 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
  </div>
 </div></section>
 
+<section class="first90" id="first90" style="background:var(--sand)"><div class="wrap" style="display:block">
+ <div class="reveal">
+  <div class="kicker">Your first 90 days</div>
+  <h2>Exactly what happens <em>after you join.</em></h2>
+ </div>
+ <div class="journey">
+  <div class="jstep reveal"><div class="d">Day 1</div><h3>You join</h3><p>Your welcome email arrives within the hour with your Member area login.</p></div>
+  <div class="jstep reveal"><div class="d">Days 1–2</div><h3>Tell us about you</h3><p>A short intake: your goals, schedule, food you like and don't, and whether you train at a gym or home.</p></div>
+  <div class="jstep reveal"><div class="d">First week</div><h3>Your plan arrives</h3><p>Your nutrition plan, grocery list and recipes, plus your training program in the app. Brad reviews every plan before it goes out.</p></div>
+  <div class="jstep reveal"><div class="d">Every week</div><h3>Stay on track</h3><p>Check off your day in under a minute. Every Sunday you get your numbers and a short lesson.</p></div>
+  <div class="jstep reveal"><div class="d">Day 30</div><h3>Your first check-in</h3><p>Tell us what's working. Your macros and meals are updated, and your next training phase loads.</p></div>
+  <div class="jstep reveal"><div class="d">Day 90</div><h3>Your progress report</h3><p>A full report on what's changed: your numbers, your wins and what's next.</p></div>
+ </div>
+</div></section>
+
 <section class="pricing" id="pricing"><div class="wrap" style="display:block">
  <div class="reveal">
   <div class="kicker">Membership</div>
@@ -587,6 +630,9 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
   <div class="kicker">Questions</div>
   <h2>Before you <em>start.</em></h2>
  </div>
+ <details><summary>I've tried everything. Why would this work?</summary><p>Most plans are a template, and they never change. Yours is built from your intake and updated every month from your check-in and your daily tracker. When something stops working, we change it.</p></details>
+ <details><summary>I don't have time for another program.</summary><p>Women train 3 days a week and men 4, and the daily tracker takes under a minute. The meals and grocery list are planned for you, so it takes less of your time, not more.</p></details>
+ <details><summary>What if it doesn't work for me?</summary><p>It's month-to-month with no contract. Give it 30 days and do the check-in. If it isn't for you, cancel anytime.</p></details>
  <details><summary>Do I need bloodwork to start?</summary><p>No. Your nutrition plan is built from your intake. Lab reviews come with 1:1 coaching.</p></details>
  <details><summary>What does the $67 cover, and is there a contract?</summary><p>Your custom nutrition plan with macros, example meals, a grocery list, recipes and an eating-out guide; supplement and lifestyle recommendations; the Ikaria training app; the Member area with a daily tracker, Sunday recap, lessons and a live monthly Q&amp;A; monthly check-ins with plan updates; and 15% off Ikaria products. It's month-to-month.</p></details>
  <details><summary>What is the Founding 100?</summary><p>The first 100 members lock in $67 a month for as long as they stay members. Once 100 members have joined, the price for new members goes to $87 a month. If you cancel and come back later, you rejoin at the current price.</p></details>
