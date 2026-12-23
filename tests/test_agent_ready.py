@@ -109,5 +109,9 @@ class AgentReady(unittest.TestCase):
         self.assertIn('href="/about/"', home)
         self.assertIn('href="/contact/"', home)
 
+    def test_no_training_app_login_link(self):
+        # The training app's sign-in page has no text without JavaScript, so the site doesn't link to it.
+        self.assertNotIn('training.ikariamethod.com/login', read('index.html'))
+
 if __name__ == '__main__':
     unittest.main()
