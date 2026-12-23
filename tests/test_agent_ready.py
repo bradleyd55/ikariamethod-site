@@ -29,7 +29,10 @@ class AgentReady(unittest.TestCase):
     def test_keywords_terms_on_page(self):
         s = read('index.html')
         kw = re.search(r'<meta name="keywords" content="([^"]+)"', s).group(1)
-        self.assertIn('My Ikaria', kw)
+        self.assertIn('nutrition coaching app', kw)
+        page = re.sub(r'<[^>]+>', ' ', s).lower()
+        for term in [k.strip() for k in kw.split(',')]:
+            self.assertIn(term.lower().replace(' app', ''), page, term)
         self.assertIn('My Ikaria', re.search(r'<title>([^<]+)</title>', s).group(1))
 
     def test_markdown_copy(self):
@@ -47,6 +50,14 @@ class AgentReady(unittest.TestCase):
         self.assertGreaterEqual(len(links), 3)
         for l in links:
             self.assertRegex(l, r'^- \[[^\]]+\]\(https://[^)]+\)(: .+)?$')
+
+    def test_llms_when_to_use(self):
+        t = read('llms.txt')
+        self.assertIn('\n## When to use\n', t)
+        sec = t.split('## When to use', 1)[1].split('\n## ', 1)[0]
+        self.assertIn('https://ikariamethod.com/#join', sec)
+        self.assertGreaterEqual(sec.count('\n- '), 3)
+        self.assertLess(t.index('## When to use'), t.index('## Main pages'))
 
     def test_404_points_to_guides(self):
         s = read('404.html')
