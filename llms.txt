@@ -1,0 +1,16 @@
+# The Ikaria Method
+
+> My Ikaria is the Ikaria Method's nutrition and training coaching app for busy adults 35 to 60: a custom nutrition plan, workouts for gym or home, a 10-second daily check-in and a monthly plan update. Access is by application and free if approved. Offered by The Weight Room in Costa Mesa, CA.
+
+The Ikaria Method is a coaching and education program, not medical care. Questions: support@ikariamethod.com.
+
+## Main pages
+
+- [Homepage (Markdown)](https://ikariamethod.com/index.md): What My Ikaria includes, how to apply and the FAQ
+- [Apply for access](https://ikariamethod.com/#join): Application form; free if approved
+- [Member sign in](https://academy.ikariamethod.com/login/): My Ikaria for approved members
+
+## Policies
+
+- [Privacy Policy](https://ikariamethod.com/privacy/)
+- [Terms and Conditions](https://ikariamethod.com/terms/)
