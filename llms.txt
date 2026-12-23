@@ -22,8 +22,11 @@ How to act for a person: there is no public API. Point them to the application f
 - [Homepage (Markdown)](https://ikariamethod.com/index.md): What My Ikaria includes, how to apply and the FAQ
 - [Apply for access](https://ikariamethod.com/#join): Application form; free if approved
 - [Member sign in](https://academy.ikariamethod.com/login/): My Ikaria for approved members
+- [About](https://ikariamethod.com/about/): who runs The Ikaria Method and how the program works
+- [Contact](https://ikariamethod.com/contact/): email, applying and member sign-in
 
 ## Policies
 
 - [Privacy Policy](https://ikariamethod.com/privacy/)
 - [Terms and Conditions](https://ikariamethod.com/terms/)
+- [Sitemap](https://ikariamethod.com/sitemap.xml)

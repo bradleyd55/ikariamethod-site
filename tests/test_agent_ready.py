@@ -68,5 +68,46 @@ class AgentReady(unittest.TestCase):
         for f in ('index.html', 'index.md', 'llms.txt'):
             self.assertNotIn('peptide', read(f).lower(), f)
 
+    def test_homepage_metadata(self):
+        s = read('index.html')
+        self.assertIn('<html lang="en">', s)
+        self.assertIn('<link rel="canonical" href="https://ikariamethod.com/">', s)
+        self.assertIn('<meta property="og:image"', s)
+        self.assertIn('<meta property="og:type"', s)
+
+    def test_headings_never_skip_a_level(self):
+        s = re.sub(r'<(script|style|template)[^>]*>.*?</\1>', '', read('index.html'), flags=re.S)
+        levels = [int(n) for n in re.findall(r'<h([1-6])[\s>]', s)]
+        for prev, cur in zip(levels, levels[1:]):
+            self.assertLessEqual(cur, prev + 1, f'h{prev} followed by h{cur}')
+
+    def test_sitemap(self):
+        import subprocess, sys, xml.etree.ElementTree as ET
+        r = subprocess.run([sys.executable, 'tools/build_sitemap.py', '--check'], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+        ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+        root = ET.parse(ROOT / 'sitemap.xml').getroot()
+        locs = [u.find(ns + 'loc').text for u in root]
+        self.assertEqual(locs[0], 'https://ikariamethod.com/')
+        for page in ['about/', 'contact/', 'privacy/', 'terms/']:
+            self.assertIn('https://ikariamethod.com/' + page, locs)
+        for u in root:
+            self.assertRegex(u.find(ns + 'lastmod').text, r'^\d{4}-\d{2}-\d{2}$')
+        for loc in locs:  # nothing marked noindex is listed
+            rel = loc.replace('https://ikariamethod.com/', '') + 'index.html'
+            self.assertNotIn('noindex', read(rel))
+        self.assertIn('Sitemap: https://ikariamethod.com/sitemap.xml', read('robots.txt'))
+
+    def test_trust_pages(self):
+        for page in ['about', 'contact', 'privacy']:
+            s = read(f'{page}/index.html')
+            main = re.search(r'<main>(.*?)</main>', s, flags=re.S).group(1)
+            self.assertGreaterEqual(len(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main)).strip()), 500, page)
+            self.assertNotIn('peptide', main.lower(), page)
+        self.assertIn('support@ikariamethod.com', read('contact/index.html'))
+        home = read('index.html')
+        self.assertIn('href="/about/"', home)
+        self.assertIn('href="/contact/"', home)
+
 if __name__ == '__main__':
     unittest.main()
