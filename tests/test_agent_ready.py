@@ -113,5 +113,20 @@ class AgentReady(unittest.TestCase):
         # The training app's sign-in page has no text without JavaScript, so the site doesn't link to it.
         self.assertNotIn('training.ikariamethod.com/login', read('index.html'))
 
+
+class MarkdownCopiesTest(unittest.TestCase):
+    def test_markdown_copies_current(self):
+        import subprocess, sys
+        r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'build_markdown.py'), '--check'], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_pages_link_their_markdown(self):
+        for p in ('about', 'contact', 'privacy', 'start', 'terms'):
+            self.assertIn(f'href="/{p}/index.md"', (ROOT / p / 'index.html').read_text())
+
+    def test_middleware_blocks_repo_folders(self):
+        js = (ROOT / 'functions' / '_middleware.js').read_text()
+        self.assertIn('tools|tests|functions', js)
+
 if __name__ == '__main__':
     unittest.main()
