@@ -82,6 +82,12 @@ function addVary(res) {
 export async function onRequest({ request, env, next }) {
   const url = new URL(request.url);
   const method = request.method;
+
+  // One address: www.ikariamethod.com redirects to ikariamethod.com.
+  if (url.hostname === 'www.ikariamethod.com') {
+    url.hostname = 'ikariamethod.com';
+    return Response.redirect(url.toString(), 301);
+  }
   const wantsMd = (method === 'GET' || method === 'HEAD') && prefersMarkdown(request.headers.get('Accept'));
 
   if (PRIVATE.test(url.pathname)) {

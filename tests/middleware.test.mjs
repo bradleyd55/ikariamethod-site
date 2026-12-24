@@ -114,3 +114,10 @@ test('repo-only folders are not served', async () => {
     assert.equal(r.status, 404, p);
   }
 });
+
+test('www redirects to the apex', async () => {
+  const { onRequest } = await import('../functions/_middleware.js');
+  const r = await onRequest({ request: new Request('https://www.ikariamethod.com/about/?a=1'), env: {}, next: async () => new Response('x') });
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get('Location'), 'https://ikariamethod.com/about/?a=1');
+});
