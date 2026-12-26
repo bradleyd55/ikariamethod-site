@@ -3,7 +3,7 @@
 > My Ikaria is the Ikaria Method nutrition and training coaching app: a custom nutrition plan, workouts for gym or home, a daily check-in and a monthly plan update. Free if you're approved. Apply for access.
 
 Apply for access (free if approved): https://ikariamethod.com/#join  
-Member sign in: https://academy.ikariamethod.com/login/  
+Member sign in: https://myikaria.ikariamethod.com/login/  
 Contact: support@ikariamethod.com
 
 ## You've tried everything. Here's what's next.

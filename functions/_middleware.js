@@ -52,7 +52,7 @@ The Ikaria Method is nutrition and strength coaching for busy adults, delivered 
 - Free 7-Day Meal Starter: ${SITE}/start/
 - Guide for AI agents: ${SITE}/llms.txt
 - Sitemap: ${SITE}/sitemap.xml
-- Member sign in: https://academy.ikariamethod.com/login/
+- Member sign in: https://myikaria.ikariamethod.com/login/
 `;
 }
 

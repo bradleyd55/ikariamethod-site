@@ -20,7 +20,7 @@ My Ikaria is by application and free if you're approved. The application takes a
 
 ### Already a member?
 
-Sign in to My Ikaria at [academy.ikariamethod.com](https://academy.ikariamethod.com/login/). Your nutrition plan, workouts, daily check-in and monthly check-in are all there.
+Sign in to My Ikaria at [myikaria.ikariamethod.com](https://myikaria.ikariamethod.com/login/). Your nutrition plan, workouts, daily check-in and monthly check-in are all there.
 
 ### Where we are
 
