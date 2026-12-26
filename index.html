@@ -756,14 +756,14 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
   <input name="name" placeholder="First name" autocomplete="given-name" required>
   <input name="last" placeholder="Last name" autocomplete="family-name" required>
   <input name="email" type="email" placeholder="Email" autocomplete="email" required>
-  <input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
+  <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required>
   <select name="goal" required>
    <option value="">What's your biggest frustration right now?</option>
    <option>Low energy</option><option>Stubborn body fat</option><option>Poor sleep</option><option>Stress</option><option>Not getting results from my workouts</option><option>Something else</option>
   </select>
-  <textarea name="notes" rows="3" placeholder="Anything else we should know? (optional)"></textarea>
-  <select name="heard"><option value="">How did you hear about us?</option><option>Instagram</option><option>YouTube</option><option>Podcast</option><option>A friend or client</option><option>An Ikaria partner or coach</option><option>The Weight Room</option><option>Other</option></select>
-  <input name="referred" data-q data-label="Referred by" placeholder="Did someone refer you? Their name (optional)">
+  <textarea name="notes" rows="3" placeholder="Anything else we should know?" required></textarea>
+  <select name="heard" required><option value="">How did you hear about us?</option><option>Instagram</option><option>YouTube</option><option>Podcast</option><option>A friend or client</option><option>An Ikaria partner or coach</option><option>The Weight Room</option><option>Other</option></select>
+  <input name="referred" data-q data-label="Referred by" placeholder="Who referred you? (write None if no one)" required>
   <input type="hidden" name="ref">
   <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <button class="btn btn-light" type="submit">Apply for access <span class="arr">→</span></button>
@@ -837,7 +837,10 @@ const APPLY_URL='https://academy.ikariamethod.com/api/apply';
 (function(){const f=document.getElementById('joinf'),m=document.getElementById('jmsg');if(!f)return;
  try{const r=window.ikariaRef&&window.ikariaRef();if(r){f.ref.value=r.name;if(!f.referred.value)f.referred.value=r.name}}catch(e){}
  f.addEventListener('submit',async e=>{e.preventDefault();
-  if(!f.name.value.trim()||!f.last.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.goal.value){m.textContent='Add your first and last name, email and biggest frustration.';return}
+  // Every question is required (Brad, Dec 26, 2026): no partial applications.
+  const miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+  f.querySelectorAll('[required]').forEach(x=>x.style.outline=miss.includes(x)?'2px solid #F25959':'');
+  if(miss.length){m.textContent='Please answer every question before you apply.';miss[0].focus();return}
   // Each question goes as q_<name> with its label, so questions can change here without touching the review page.
   const d={name:(f.name.value.trim()+' '+f.last.value.trim()).trim(),email:f.email.value,phone:f.phone.value,ref:f.ref.value,website:f.website.value,labels:{}};
   f.querySelectorAll('select[name],textarea[name],input[data-q]').forEach(x=>{if(['name','last','email','phone','ref','website'].includes(x.name))return;
