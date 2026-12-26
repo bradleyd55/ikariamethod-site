@@ -520,7 +520,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
      "name": "What happens after I apply?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Someone from our team reaches out within one business day to learn your goals and answer your questions. Once you're approved, your invite and sign-in link arrive by email."
+      "text": "Brad reviews every application personally. If you're approved, your free sign-in arrives by email, usually within one business day."
      }
     },
     {
@@ -704,7 +704,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
  </div>
  <div class="journey" style="margin-top:40px">
   <div class="jstep reveal"><div class="d">Step 1 · 60 seconds</div><h3>Apply</h3><p>Tell us a little about you and what's not working right now.</p></div>
-  <div class="jstep reveal"><div class="d">Step 2 · within 1 business day</div><h3>We reach out</h3><p>Someone from our team gets in touch to learn your goals and answer your questions.</p></div>
+  <div class="jstep reveal"><div class="d">Step 2 · within 1 business day</div><h3>We review it</h3><p>Brad reads every application personally. There's no call to book.</p></div>
   <div class="jstep reveal"><div class="d">Step 3 · same week</div><h3>Get free access</h3><p>Once you're approved, your free My Ikaria sign-in arrives by email and your intake is waiting. No credit card.</p></div>
  </div>
  <div class="reveal" style="text-align:center;margin-top:34px"><a class="btn btn-teal" href="#join">Apply for access <span class="arr">→</span></a></div>
@@ -730,7 +730,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
  <details><summary>What's included?</summary><p>Your custom nutrition plan with macros, example meals, a grocery list, recipes and an eating-out guide; supplement and lifestyle recommendations; every training phase for gym or home; the daily check-in and Sunday recap; lessons; and monthly check-ins that update your plan. A live monthly Q&amp;A with Brad is coming in 2027.</p></details>
  <details><summary>Is My Ikaria free?</summary><p>Yes. If you're approved, access to My Ikaria is free: the app, your nutrition plan, the workouts, the daily check-in and the monthly check-in. There's no cost to apply and no credit card.</p></details>
  <details><summary>Why is it by application?</summary><p>Brad reviews every plan before it goes out, so we keep the group small. Applying lets us make sure My Ikaria is the right fit for you before you start.</p></details>
- <details><summary>What happens after I apply?</summary><p>Someone from our team reaches out within one business day to learn your goals and answer your questions. Once you're approved, your invite and sign-in link arrive by email.</p></details>
+ <details><summary>What happens after I apply?</summary><p>Brad reviews every application personally. If you're approved, your free sign-in arrives by email, usually within one business day.</p></details>
  <details><summary>I've tried everything. Why would this work?</summary><p>Most plans are a template, and they never change. Yours is built from your intake and updated every month from your check-in and your daily tracker. When something stops working, we change it.</p></details>
  <details><summary>I don't have time for another program.</summary><p>The daily check-in takes 10 seconds. Women train 3 days a week and men 4, and the meals and grocery list are planned for you.</p></details>
  <details><summary>Do I need a gym?</summary><p>No. Every workout has a gym version and an at-home version that needs only a set of dumbbells and a bench.</p></details>
@@ -751,7 +751,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
 <section class="final" id="join"><div class="wrap reveal">
  <div class="stamp2">Refuse to fade.</div>
  <h2>Apply for access to <em style="color:#fff">My Ikaria.</em></h2>
- <p>Free if you're approved. Tell us a little about you. We review every application personally and reach out within one business day.</p>
+ <p>Free if you're approved. Tell us a little about you. If you're approved, your sign-in arrives by email, usually within one business day.</p>
  <form id="joinf" class="joinf" novalidate>
   <input name="name" placeholder="First name" autocomplete="given-name" required>
   <input name="email" type="email" placeholder="Email" autocomplete="email" required>
@@ -763,6 +763,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
   <textarea name="notes" rows="3" placeholder="Anything else we should know? (optional)"></textarea>
   <select name="heard"><option value="">How did you hear about us?</option><option>Instagram</option><option>YouTube</option><option>Podcast</option><option>A friend or client</option><option>The Weight Room</option><option>Other</option></select>
   <input type="hidden" name="ref">
+  <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <button class="btn btn-light" type="submit">Apply for access <span class="arr">→</span></button>
   <div class="jmsg" id="jmsg"></div>
  </form>
@@ -801,7 +802,7 @@ function count(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.data
 const tabs=[...document.querySelectorAll('.tab')],panes=[...document.querySelectorAll('.pane')];
 tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('on'));panes.forEach(x=>x.classList.remove('on'));t.classList.add('on');panes[+t.dataset.p].classList.add('on')}));
 // quiz
-const INTAKE="/intake/",CAL="https://calendly.com/brad-braddavidson/ikaria-qualification-call";
+const INTAKE="/intake/";
 const Q=[
  {q:"When do you feel most drained?",o:[["Mid-afternoon, every day","energy"],["The day after I train","recovery"],["When I wake up","sleep"],["All the time, it's just lower","drive"]]},
  {q:"How do you wake up most mornings?",o:[["Rested and ready","energy"],["Groggy, even after 7 or 8 hours","sleep"],["Sore and stiff","recovery"],["Wired at night, tired in the morning","stress"]]},
@@ -828,18 +829,24 @@ render();
 </script>
 <script src="https://ikariamethod.com/assets/ref.js"></script>
 <script>
-// DRAFT: JOIN_HOOK gets the GoHighLevel inbound webhook (tag my-ikaria-application) when this goes live.
-const JOIN_HOOK='https://services.leadconnectorhq.com/hooks/vQmbLRKHHTiqxkQGBbQ8/webhook-trigger/pzKNO3A8irnGklzGJldj';
+// My Ikaria applications (Dec 26, 2026): sent to the review list at academy.ikariamethod.com/admin/applications/.
+// Brad clicks Accept (access + email from brad@ikariamethod.com) or Reject (no email). No call, no GoHighLevel.
+const APPLY_URL='https://academy.ikariamethod.com/api/apply';
 (function(){const f=document.getElementById('joinf'),m=document.getElementById('jmsg');if(!f)return;
  try{const r=window.ikariaRef&&window.ikariaRef();if(r)f.ref.value=r.name}catch(e){}
  f.addEventListener('submit',async e=>{e.preventDefault();
   if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.goal.value){m.textContent='Add your name, email and biggest frustration.';return}
-  const d=Object.fromEntries(new FormData(f));m.textContent='Sending your application…';
-  try{if(JOIN_HOOK)await fetch(JOIN_HOOK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,source:'ikariamethod.com',tag:'my-ikaria-application'})});
-   f.querySelectorAll('input,select,button').forEach(x=>x.disabled=true);
-   m.innerHTML='Thanks! Your application is in. We\'ll reach out within one business day.';
+  // Each question goes as q_<name> with its label, so questions can change here without touching the review page.
+  const d={name:f.name.value,email:f.email.value,phone:f.phone.value,ref:f.ref.value,website:f.website.value,labels:{}};
+  f.querySelectorAll('select[name],textarea[name],input[data-q]').forEach(x=>{if(['name','email','phone','ref','website'].includes(x.name))return;
+   d['q_'+x.name]=x.value;d.labels[x.name]=x.dataset.label||(x.options&&x.options[0]&&!x.options[0].value?x.options[0].text:x.placeholder)||x.name});
+  m.textContent='Sending your application…';f.querySelectorAll('button').forEach(x=>x.disabled=true);
+  try{const r=await fetch(APPLY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+   const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.message||'send');
+   f.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
+   m.innerHTML='Thanks! Your application is in. If you\'re approved, your sign-in arrives by email from Brad.';
    try{fbq('track','SubmitApplication')}catch(e){}
-  }catch(err){m.textContent='Something went wrong. Email support@ikariamethod.com and we\'ll get you in.'}});
+  }catch(err){f.querySelectorAll('button').forEach(x=>x.disabled=false);m.textContent='Something went wrong. Email support@ikariamethod.com and we\'ll get you in.'}});
 })();
 </script>
 

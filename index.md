@@ -64,9 +64,9 @@ We keep it small so every plan gets a real review. There's no cost to apply, and
 
 Tell us a little about you and what's not working right now.
 
-### We reach out
+### We review it
 
-Someone from our team gets in touch to learn your goals and answer your questions.
+Brad reads every application personally. There's no call to book.
 
 ### Get free access
 
@@ -90,7 +90,7 @@ Five quick questions. You'll get your most likely roadblock and what we'd do abo
 
 ## Apply for access to My Ikaria.
 
-Free if you're approved. Tell us a little about you. We review every application personally and reach out within one business day.
+Free if you're approved. Tell us a little about you. If you're approved, your sign-in arrives by email, usually within one business day.
 
 Already a member? Sign in to My Ikaria
 
@@ -114,7 +114,7 @@ Brad reviews every plan before it goes out, so we keep the group small. Applying
 
 ### What happens after I apply?
 
-Someone from our team reaches out within one business day to learn your goals and answer your questions. Once you're approved, your invite and sign-in link arrive by email.
+Brad reviews every application personally. If you're approved, your free sign-in arrives by email, usually within one business day.
 
 ### I've tried everything. Why would this work?
 
