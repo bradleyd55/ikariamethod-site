@@ -754,6 +754,7 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
  <p>Free if you're approved. Tell us a little about you. If you're approved, your sign-in arrives by email, usually within one business day.</p>
  <form id="joinf" class="joinf" novalidate>
   <input name="name" placeholder="First name" autocomplete="given-name" required>
+  <input name="last" placeholder="Last name" autocomplete="family-name" required>
   <input name="email" type="email" placeholder="Email" autocomplete="email" required>
   <input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel">
   <select name="goal" required>
@@ -761,7 +762,8 @@ footer .disc{border-top:1px solid #2a2f2e;padding-top:26px;font-size:12.5px;line
    <option>Low energy</option><option>Stubborn body fat</option><option>Poor sleep</option><option>Stress</option><option>Not getting results from my workouts</option><option>Something else</option>
   </select>
   <textarea name="notes" rows="3" placeholder="Anything else we should know? (optional)"></textarea>
-  <select name="heard"><option value="">How did you hear about us?</option><option>Instagram</option><option>YouTube</option><option>Podcast</option><option>A friend or client</option><option>The Weight Room</option><option>Other</option></select>
+  <select name="heard"><option value="">How did you hear about us?</option><option>Instagram</option><option>YouTube</option><option>Podcast</option><option>A friend or client</option><option>An Ikaria partner or coach</option><option>The Weight Room</option><option>Other</option></select>
+  <input name="referred" data-q data-label="Referred by" placeholder="Did someone refer you? Their name (optional)">
   <input type="hidden" name="ref">
   <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   <button class="btn btn-light" type="submit">Apply for access <span class="arr">→</span></button>
@@ -833,12 +835,12 @@ render();
 // Brad clicks Accept (access + email from brad@ikariamethod.com) or Reject (no email). No call, no GoHighLevel.
 const APPLY_URL='https://academy.ikariamethod.com/api/apply';
 (function(){const f=document.getElementById('joinf'),m=document.getElementById('jmsg');if(!f)return;
- try{const r=window.ikariaRef&&window.ikariaRef();if(r)f.ref.value=r.name}catch(e){}
+ try{const r=window.ikariaRef&&window.ikariaRef();if(r){f.ref.value=r.name;if(!f.referred.value)f.referred.value=r.name}}catch(e){}
  f.addEventListener('submit',async e=>{e.preventDefault();
-  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.goal.value){m.textContent='Add your name, email and biggest frustration.';return}
+  if(!f.name.value.trim()||!f.last.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.goal.value){m.textContent='Add your first and last name, email and biggest frustration.';return}
   // Each question goes as q_<name> with its label, so questions can change here without touching the review page.
-  const d={name:f.name.value,email:f.email.value,phone:f.phone.value,ref:f.ref.value,website:f.website.value,labels:{}};
-  f.querySelectorAll('select[name],textarea[name],input[data-q]').forEach(x=>{if(['name','email','phone','ref','website'].includes(x.name))return;
+  const d={name:(f.name.value.trim()+' '+f.last.value.trim()).trim(),email:f.email.value,phone:f.phone.value,ref:f.ref.value,website:f.website.value,labels:{}};
+  f.querySelectorAll('select[name],textarea[name],input[data-q]').forEach(x=>{if(['name','last','email','phone','ref','website'].includes(x.name))return;
    d['q_'+x.name]=x.value;d.labels[x.name]=x.dataset.label||(x.options&&x.options[0]&&!x.options[0].value?x.options[0].text:x.placeholder)||x.name});
   m.textContent='Sending your application…';f.querySelectorAll('button').forEach(x=>x.disabled=true);
   try{const r=await fetch(APPLY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});

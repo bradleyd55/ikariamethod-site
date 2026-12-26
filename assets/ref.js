@@ -9,7 +9,9 @@
     paul: 'Paul Norris',
     brooke: 'Brooke Howald',
     drnatalie: 'Dr. Natalie Underberg',
-    annamaria: 'Anna Maria Greco'
+    annamaria: 'Anna Maria Greco',
+    luc: 'Luc Delairesse',
+    rama: 'Rama Pfeiffer'
   };
   var NAME = 'ikaria_ref', DAYS = 60;
   function save(slug) {
